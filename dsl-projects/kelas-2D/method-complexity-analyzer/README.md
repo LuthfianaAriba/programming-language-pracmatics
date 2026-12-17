@@ -10,8 +10,37 @@
 - Topik DSL: Method Complexity Analyzer (topik 3)
 
 ## 2. Latar Belakang dan Tujuan
-[method yang terlalu panjang atau terlalu banyak percabangan sulit dipahami dan diuji.
-DSL ini menuliskan batas ukuran method sebagai aturan, lalu memeriksa source Java secara otomatis.]
+
+## 2.1 Latar Belakang
+Method yang terlalu panjang, terlalu banyak parameter, atau terlalu banyak percabangan
+sulit dipahami, sulit diuji, dan mudah menimbulkan bug. Karena itu banyak tim membuat
+batas ukuran method, misalnya kompleksitas maksimal 10 atau parameter maksimal 7.
+
+Masalahnya, batas seperti ini sering hanya tertulis sebagai kesepakatan tim dan dicek
+manual saat code review. Cara ini memakan waktu dan hasilnya bisa berbeda antar
+pemeriksa. Alat yang sudah ada, seperti Checkstyle, memang bisa memeriksa secara otomatis,
+tetapi aturannya ditulis dalam konfigurasi XML yang tidak dirancang khusus untuk
+membahas ukuran method.
+
+Method Complexity Analyzer DSL dibuat agar batas tersebut dapat ditulis sebagai aturan
+yang singkat dan mudah dibaca, misalnya:
+
+    CHECK METHOD
+        MAX PARAMETERS 7
+        MAX COMPLEXITY 10
+    END
+
+Aturan ini disimpan terpisah dari program, sehingga batas bisa diubah tanpa mengubah kode.
+Source Java dibaca dengan Tree-sitter, nilai metriknya dihitung dari parse tree, lalu
+dibandingkan dengan aturan yang ditulis di DSL.
+
+## 2.2 Tujuan
+Menyediakan DSL sederhana untuk menuliskan batas ukuran method Java.
+Memeriksa source Java terhadap aturan tersebut secara otomatis dan melaporkan hasilnya(PASS, FAIL, atau ERROR) untuk setiap method.
+Mengacu pada praktik dan standar yang dapat dipertanggungjawabkan (McCabe, NIST,
+Checkstyle) agar batas yang dipakai tidak asal.
+Memeriksa aturan DSL itu sendiri (semantic analysis) supaya aturan yang salah atau
+bertentangan terdeteksi sebelum dipakai.
 
 ## 3. Praktik atau Standar Acuan
 
@@ -25,8 +54,8 @@ DSL ini menuliskan batas ukuran method sebagai aturan, lalu memeriksa source Jav
 | PARAMETERS | Clean Code (R. C. Martin) | Sebaiknya kurang dari 3 parameter | 3 (ketat) |
 | STATEMENTS | Checkstyle ExecutableStatementCount | Jumlah executable statement | default 30 |
 
-### 3.2 Alasan pemilihan acuan standar akademik (McCabe, NIST) dipadukan dengan tool yang dipakai di industri (Checkstyle)
-agar batasnya dapat dipertanggungjawabkan.
+### 3.2 Alasan Pemilihan Acuan
+Standar akademik (McCabe, NIST) dipadukan dengan tool yang dipakai di industri (Checkstyle) agar batasnya dapat dipertanggungjawabkan.
 
 ### 3.3 Keterkaitan acuan dengan rules DSL
 
@@ -40,7 +69,7 @@ agar batasnya dapat dipertanggungjawabkan.
 [TODO]
 
 ## 5. Grammar DSL
-[TODO]
+https://checkstyle.sourceforge.io/checks/sizes/executablestatementcount.html
 
 ## 6. Rules dan Semantic Analysis
 [TODO]
