@@ -1,0 +1,21 @@
+// Grammar DSL Method Complexity Analyzer (EBNF versi Lark)
+// Contoh program DSL:
+//   CHECK METHOD
+//       MAX PARAMETERS 7
+//       MAX COMPLEXITY 10
+//   END
+start: check+
+
+check: "CHECK" "METHOD" NAME? rule+ "END"
+
+rule: "MAX" METRIK NUMBER
+
+METRIK: "PARAMETERS" | "STATEMENTS" | "BRANCHES" | "COMPLEXITY"
+NAME: /[a-zA-Z_][a-zA-Z0-9_]*/
+NUMBER: /[0-9]+/
+
+COMMENT: /\/\/[^\n]*/
+
+%import common.WS
+%ignore WS
+%ignore COMMENT
