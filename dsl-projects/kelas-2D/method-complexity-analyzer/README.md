@@ -88,5 +88,5 @@ https://checkstyle.sourceforge.io/checks/sizes/executablestatementcount.html
 2. D. R. Wallace, A. H. Watson, T. J. McCabe, "Structured Testing: A Testing Methodology Using the Cyclomatic Complexity Metric", NIST SP 500-235, 1996. https://doi.org/10.6028/NIST.SP.500-235
 3. Checkstyle, CyclomaticComplexity. https://checkstyle.sourceforge.io/checks/metrics/cyclomaticcomplexity.html
 4. Checkstyle, ParameterNumber. https://checkstyle.org/checks/sizes/parameternumber.html
-5. Checkstyle, Size Violations (ExecutableStatementCount). https://checkstyle.sourceforge.io/version/8.0/config_sizes.html
+5. Checkstyle, Size Violations (ExecutableStatementCount). https://checkstyle.sourceforge.io/checks/sizes/executablestatementcount.html
 6. R. C. Martin, Clean Code, Prentice Hall, 2008.
