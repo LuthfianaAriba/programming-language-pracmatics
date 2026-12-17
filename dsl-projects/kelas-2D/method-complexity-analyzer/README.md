@@ -11,7 +11,7 @@
 
 ## 2. Latar Belakang dan Tujuan
 
-## 2.1 Latar Belakang
+### 2.1 Latar Belakang
 Method yang terlalu panjang, terlalu banyak parameter, atau terlalu banyak percabangan
 sulit dipahami, sulit diuji, dan mudah menimbulkan bug. Karena itu banyak tim membuat
 batas ukuran method, misalnya kompleksitas maksimal 10 atau parameter maksimal 7.
@@ -34,7 +34,7 @@ Aturan ini disimpan terpisah dari program, sehingga batas bisa diubah tanpa meng
 Source Java dibaca dengan Tree-sitter, nilai metriknya dihitung dari parse tree, lalu
 dibandingkan dengan aturan yang ditulis di DSL.
 
-## 2.2 Tujuan
+### 2.2 Tujuan
 Menyediakan DSL sederhana untuk menuliskan batas ukuran method Java.
 Memeriksa source Java terhadap aturan tersebut secara otomatis dan melaporkan hasilnya(PASS, FAIL, atau ERROR) untuk setiap method.
 Mengacu pada praktik dan standar yang dapat dipertanggungjawabkan (McCabe, NIST,
