@@ -172,4 +172,3 @@ Kata kunci seperti `CHECK` dan `END` tidak muncul sebagai node karena berupa str
 3. Checkstyle, CyclomaticComplexity. https://checkstyle.sourceforge.io/checks/metrics/cyclomaticcomplexity.html
 4. Checkstyle, ParameterNumber. https://checkstyle.org/checks/sizes/parameternumber.html
 5. Checkstyle, Size Violations (ExecutableStatementCount). https://checkstyle.sourceforge.io/checks/sizes/executablestatementcount.html
-6. R. C. Martin, Clean Code, Prentice Hall, 2008.
