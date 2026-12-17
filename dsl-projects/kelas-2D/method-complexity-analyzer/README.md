@@ -78,7 +78,59 @@ Standar akademik (McCabe, NIST) dipadukan dengan tool yang dipakai di industri (
   (`tree-sitter-java`), sedangkan aturan DSL dibaca sebagai parse tree oleh Lark.
 
 ## 5. Grammar DSL
-https://checkstyle.sourceforge.io/checks/sizes/executablestatementcount.html
+Grammar ada di `grammar.lark` (format Lark, parser LALR):
+
+```lark
+start: check+
+
+check: "CHECK" "METHOD" NAME? rule+ "END"
+
+rule: "MAX" METRIK NUMBER
+
+METRIK: "PARAMETERS" | "STATEMENTS" | "BRANCHES" | "COMPLEXITY"
+NAME: /[a-zA-Z_][a-zA-Z0-9_]*/
+NUMBER: /[0-9]+/
+
+COMMENT: /\/\/[^\n]*/
+
+%import common.WS
+%ignore WS
+%ignore COMMENT
+```
+
+Padanan EBNF:
+
+    program = check, { check } ;
+    check   = "CHECK", "METHOD", [ NAME ], rule, { rule }, "END" ;
+    rule    = "MAX", METRIK, NUMBER ;
+    METRIK  = "PARAMETERS" | "STATEMENTS" | "BRANCHES" | "COMPLEXITY" ;
+
+| Elemen grammar | Arti | Berasal dari acuan |
+|---|---|---|
+| `check+` | Satu file boleh berisi beberapa blok aturan | |
+| `NAME?` | Nama method opsional: kosong berarti semua method | |
+| `rule+` | Satu blok berisi satu atau lebih batas | |
+| `METRIK` | Empat metrik yang dibatasi | Kompleksitas (McCabe, NIST), parameter dan statement (Checkstyle) |
+| `%ignore COMMENT` | Komentar `// ...` diabaikan | |
+
+Contoh parse tree DSL dari Lark untuk `CHECK METHOD MAX PARAMETERS 7 MAX COMPLEXITY 10 END`
+dan `CHECK METHOD nilai MAX BRANCHES 8 END`:
+
+    start
+      check
+        rule
+          PARAMETERS
+          7
+        rule
+          COMPLEXITY
+          10
+      check
+        nilai
+        rule
+          BRANCHES
+          8
+
+Kata kunci seperti `CHECK` dan `END` tidak muncul sebagai node karena berupa string literal.
 
 ## 6. Rules dan Semantic Analysis
 [TODO]
