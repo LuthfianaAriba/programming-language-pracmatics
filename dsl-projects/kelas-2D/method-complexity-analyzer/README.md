@@ -35,12 +35,10 @@ Source Java dibaca dengan Tree-sitter, nilai metriknya dihitung dari parse tree,
 dibandingkan dengan aturan yang ditulis di DSL.
 
 ### 2.2 Tujuan
-Menyediakan DSL sederhana untuk menuliskan batas ukuran method Java.
-Memeriksa source Java terhadap aturan tersebut secara otomatis dan melaporkan hasilnya(PASS, FAIL, atau ERROR) untuk setiap method.
-Mengacu pada praktik dan standar yang dapat dipertanggungjawabkan (McCabe, NIST,
-Checkstyle) agar batas yang dipakai tidak asal.
-Memeriksa aturan DSL itu sendiri (semantic analysis) supaya aturan yang salah atau
-bertentangan terdeteksi sebelum dipakai.
+- Menyediakan DSL sederhana untuk menuliskan batas ukuran method Java.
+- Memeriksa source Java terhadap aturan tersebut secara otomatis dan melaporkan hasilnya(PASS, FAIL, atau ERROR) untuk setiap method.
+- Mengacu pada praktik dan standar yang dapat dipertanggungjawabkan (McCabe, NIST, Checkstyle) agar batas yang dipakai tidak asal.
+- Memeriksa aturan DSL itu sendiri (semantic analysis) supaya aturan yang salah atau bertentangan terdeteksi sebelum dipakai.
 
 ## 3. Praktik atau Standar Acuan
 
