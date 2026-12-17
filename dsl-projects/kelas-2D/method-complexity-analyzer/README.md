@@ -54,6 +54,11 @@ bertentangan terdeteksi sebelum dipakai.
 | PARAMETERS | Clean Code (R. C. Martin) | Sebaiknya kurang dari 3 parameter | 3 (ketat) |
 | STATEMENTS | Checkstyle ExecutableStatementCount | Jumlah executable statement | default 30 |
 
+Catatan: pada pengaturan bawaan Checkstyle, token `switch` tidak menambah nilai kompleksitas
+sedangkan setiap `case` menambah satu. Implementasi kami mengikuti perilaku yang sama.
+Untuk `STATEMENTS`, angka 30 diambil dari batas bawaan Checkstyle, tetapi cara menghitung
+statement mengikuti definisi kami sendiri (lihat `docs/definisi-metrik.md`).
+
 ### 3.2 Alasan Pemilihan Acuan
 Standar akademik (McCabe, NIST) dipadukan dengan tool yang dipakai di industri (Checkstyle) agar batasnya dapat dipertanggungjawabkan.
 
