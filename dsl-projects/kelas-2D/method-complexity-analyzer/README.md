@@ -71,7 +71,11 @@ Standar akademik (McCabe, NIST) dipadukan dengan tool yang dipakai di industri (
 | Statement maksimal 30 | MAX STATEMENTS 30 |
 
 ## 4. Rancangan DSL
-[TODO]
+### 4.1 Karakteristik
+- Deklaratif: aturan hanya menyatakan batas, bukan cara menghitungnya.
+- Terpisah dari kode: aturan disimpan di file `.dsl`, mengubah batas tidak mengubah program.
+- Dibangun dari parse tree: nilai metrik dihitung dari node parse tree Tree-sitter
+  (`tree-sitter-java`), sedangkan aturan DSL dibaca sebagai parse tree oleh Lark.
 
 ## 5. Grammar DSL
 https://checkstyle.sourceforge.io/checks/sizes/executablestatementcount.html
