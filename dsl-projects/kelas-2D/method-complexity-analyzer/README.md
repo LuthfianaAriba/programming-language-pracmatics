@@ -76,6 +76,30 @@ Standar akademik (McCabe, NIST) dipadukan dengan tool yang dipakai di industri (
 - Terpisah dari kode: aturan disimpan di file `.dsl`, mengubah batas tidak mengubah program.
 - Dibangun dari parse tree: nilai metrik dihitung dari node parse tree Tree-sitter
   (`tree-sitter-java`), sedangkan aturan DSL dibaca sebagai parse tree oleh Lark.
+  
+### 4.2 Pengguna dan ruang lingkup
+Pengguna: developer dan reviewer yang ingin menegakkan batas ukuran method di tim.
+Cakupan: empat metrik per method (`PARAMETERS`, `STATEMENTS`, `BRANCHES`, `COMPLEXITY`).
+Di luar cakupan: metrik tingkat kelas atau file, dan deteksi duplikasi kode.
+
+### 4.3 Contoh program DSL
+    CHECK METHOD
+        MAX PARAMETERS 7
+        MAX STATEMENTS 30
+        MAX COMPLEXITY 10
+    END
+
+    CHECK METHOD nilai
+        MAX BRANCHES 8
+    END
+
+`CHECK METHOD` tanpa nama berlaku untuk semua method, dengan nama hanya untuk method itu.
+`MAX metrik n` berarti nilai metrik harus kurang dari atau sama dengan `n`.
+Hasil per aturan: PASS, FAIL, atau ERROR.
+
+### 4.4 Metrik
+Definisi tiap metrik dan node parse tree yang dipakai ada di `docs/definisi-metrik.md`.
+Rancangan lengkap ada di `docs/rancangan-dsl.md`.
 
 ## 5. Grammar DSL
 Grammar ada di `grammar.lark` (format Lark, parser LALR):
