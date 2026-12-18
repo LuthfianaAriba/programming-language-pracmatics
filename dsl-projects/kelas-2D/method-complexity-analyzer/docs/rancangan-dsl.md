@@ -31,7 +31,7 @@ Checkstyle `CyclomaticComplexity`), parameter 7 (Checkstyle `ParameterNumber`), 
 
     // Batas khusus untuk satu method
     CHECK METHOD nilai
-        MAX BRANCHES 8
+        MAX BRANCHES 9
     END
 
 ## 6. Sintaks (EBNF)
