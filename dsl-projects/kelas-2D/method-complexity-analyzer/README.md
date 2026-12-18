@@ -97,7 +97,7 @@ Hasil per aturan: PASS, FAIL, atau ERROR.
 
 ### 4.4 Metrik
 Definisi tiap metrik dan node parse tree yang dipakai ada di `docs/definisi-metrik.md`.
-Rancangan lengkap ada di `docs/rancangan-dsl.md`.
+Rancangan DSL ada di `docs/rancangan-dsl.md`.
 
 ## 5. Grammar DSL
 Grammar ada di `grammar.lark` (format Lark, parser LALR):
