@@ -47,15 +47,15 @@ dibandingkan dengan aturan yang ditulis di DSL.
 | Metrik di DSL | Praktik / standar | Ketentuan yang diacu | Nilai acuan |
 |---|---|---|---|
 | COMPLEXITY | McCabe (1976) dan NIST SP 500-235 (1996) | Batas kompleksitas siklomatik per method | 10 (batas atas 15) |
-| COMPLEXITY | Checkstyle CyclomaticComplexity | Titik keputusan: while, do, for, if, switch, case, catch, ?, &&, \|\| | default 10 |
-| PARAMETERS | Checkstyle ParameterNumber | Jumlah parameter method | default 7 |
-| PARAMETERS | Clean Code (R. C. Martin) | Sebaiknya kurang dari 3 parameter | 3 (ketat) |
-| STATEMENTS | Checkstyle ExecutableStatementCount | Jumlah executable statement | default 30 |
+| COMPLEXITY | Checkstyle `CyclomaticComplexity` | Titik keputusan yang dihitung sebagai kompleksitas | default 10 |
+| BRANCHES | McCabe (1976) | Titik keputusan penyusun kompleksitas siklomatik; COMPLEXITY = 1 + BRANCHES | mengikuti COMPLEXITY (maksimal 9) |
+| PARAMETERS | Checkstyle `ParameterNumber` | Jumlah parameter method | default 7 |
+| STATEMENTS | Checkstyle `ExecutableStatementCount` | Jumlah executable statement | default 30 |
 
-Catatan: pada pengaturan bawaan Checkstyle, token `switch` tidak menambah nilai kompleksitas
-sedangkan setiap `case` menambah satu. Implementasi kami mengikuti perilaku yang sama.
-Untuk `STATEMENTS`, angka 30 diambil dari batas bawaan Checkstyle, tetapi cara menghitung
-statement mengikuti definisi kami sendiri (lihat `docs/definisi-metrik.md`).
+Catatan: untuk `STATEMENTS`, angka 30 diambil dari batas bawaan Checkstyle, tetapi cara
+menghitung statement mengikuti definisi kami sendiri (lihat `docs/definisi-metrik.md`).
+`BRANCHES` tidak punya batas baku sendiri. Batasnya diturunkan dari kompleksitas 10: karena
+kompleksitas = 1 + cabang, cabang maksimal 9.
 
 ### 3.2 Alasan Pemilihan Acuan
 Standar akademik (McCabe, NIST) dipadukan dengan tool yang dipakai di industri (Checkstyle) agar batasnya dapat dipertanggungjawabkan.
@@ -64,16 +64,20 @@ Standar akademik (McCabe, NIST) dipadukan dengan tool yang dipakai di industri (
 
 | Ketentuan acuan | Rule DSL |
 |---|---|
-| Kompleksitas maksimal 10 | MAX COMPLEXITY 10 |
-| Parameter maksimal 7 | MAX PARAMETERS 7 |
-| Statement maksimal 30 | MAX STATEMENTS 30 |
+| Kompleksitas maksimal 10 | `MAX COMPLEXITY 10` |
+| Cabang maksimal 9 (turunan dari kompleksitas 10) | `MAX BRANCHES 9` |
+| Parameter maksimal 7 | `MAX PARAMETERS 7` |
+| Statement maksimal 30 | `MAX STATEMENTS 30` |
 
 ## 4. Rancangan DSL
+
 ### 4.1 Karakteristik
-- Deklaratif: aturan hanya menyatakan batas, bukan cara menghitungnya.
+- Deklaratif: aturan hanya menyatakan batas. Cara menghitung nilai metrik tidak ditulis di
+  DSL, tetapi ditentukan oleh analyzer dari node parse tree sesuai `docs/definisi-metrik.md`.
 - Terpisah dari kode: aturan disimpan di file `.dsl`, mengubah batas tidak mengubah program.
 - Dibangun dari parse tree: nilai metrik dihitung dari node parse tree Tree-sitter
-  (`tree-sitter-java`), sedangkan aturan DSL dibaca sebagai parse tree oleh Lark.
+  (tugas Tree-sitter sebelumnya), bukan dari teks mentah. Aturan DSL sendiri dibaca sebagai
+  parse tree oleh Lark.
   
 ### 4.2 Pengguna dan ruang lingkup
 Pengguna: developer dan reviewer yang ingin menegakkan batas ukuran method di tim.
@@ -88,14 +92,25 @@ Di luar cakupan: metrik tingkat kelas atau file, dan deteksi duplikasi kode.
     END
 
     CHECK METHOD nilai
-        MAX BRANCHES 8
+        MAX BRANCHES 9
     END
 
-`CHECK METHOD` tanpa nama berlaku untuk semua method, dengan nama hanya untuk method itu.
-`MAX metrik n` berarti nilai metrik harus kurang dari atau sama dengan `n`.
-Hasil per aturan: PASS, FAIL, atau ERROR.
+- `CHECK METHOD` tanpa nama berlaku untuk semua method. Dengan nama, hanya untuk method itu.
+- `MAX metrik n` berarti nilai metrik harus kurang dari atau sama dengan `n`.
+- Contoh `MAX BRANCHES 9` mengikuti turunan dari kompleksitas 10 (bagian 3.1).
 
-### 4.4 Metrik
+### 4.4 Perilaku terhadap batas
+Untuk aturan `MAX metrik n`:
+
+| Nilai metrik | Hasil |
+|---|---|
+| Kurang dari `n` | PASS |
+| Sama dengan `n` | PASS |
+| Lebih dari `n` | FAIL |
+
+Contoh dengan `MAX BRANCHES 9`: method dengan 8 atau 9 cabang PASS, method dengan 10 cabang FAIL.
+
+### 4.5 Metrik
 Definisi tiap metrik dan node parse tree yang dipakai ada di `docs/definisi-metrik.md`.
 Rancangan DSL ada di `docs/rancangan-dsl.md`.
 
@@ -172,3 +187,4 @@ Kata kunci seperti `CHECK` dan `END` tidak muncul sebagai node karena berupa str
 3. Checkstyle, CyclomaticComplexity. https://checkstyle.sourceforge.io/checks/metrics/cyclomaticcomplexity.html
 4. Checkstyle, ParameterNumber. https://checkstyle.org/checks/sizes/parameternumber.html
 5. Checkstyle, Size Violations (ExecutableStatementCount). https://checkstyle.sourceforge.io/checks/sizes/executablestatementcount.html
+6. Tree-sitter dan tree-sitter-python. https://tree-sitter.github.io/tree-sitter/
