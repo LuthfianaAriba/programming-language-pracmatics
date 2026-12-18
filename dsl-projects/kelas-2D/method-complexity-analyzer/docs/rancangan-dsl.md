@@ -52,7 +52,6 @@ Versi Lark ada di `grammar.lark`.
 | `CHECK METHOD nama ... END` | Aturan hanya untuk method bernama `nama` |
 | `MAX metrik n` | Nilai metrik method harus kurang dari atau sama dengan `n` |
 
-Hasil per aturan: PASS (nilai <= batas), FAIL (nilai > batas), ERROR (method yang diminta tidak ada, atau file Java rusak).
 
 ## 8. Metrik
 Definisi lengkap dan node parse tree yang dipakai ada di `docs/definisi-metrik.md`.
